@@ -1,0 +1,248 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 52rem;
+}
+
+.algorithm-menu {
+  text-align: center;
+}
+
+.algorithm-menu h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+
+.hint {
+  color: var(--muted);
+  margin: 0 0 1.25rem;
+  font-size: 0.9rem;
+}
+
+.algorithm-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  max-height: min(60vh, 28rem);
+  overflow-y: auto;
+  padding: 0.25rem;
+  align-content: flex-start;
+}
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+.btn:hover {
+  border-color: #3d465a;
+  background: #1c2230;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  border-color: #3f5cad;
+  background: linear-gradient(180deg, #2f4680, #263a68);
+}
+
+.btn-primary:hover {
+  border-color: var(--accent-hover);
+  background: linear-gradient(180deg, #39508f, #2c4275);
+}
+
+.typing-test-area {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.typing-test-area h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.typing-hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.typing-surface {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--code-text);
+  overflow: auto;
+  max-height: min(55vh, 28rem);
+  min-height: 14rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre;
+  cursor: text;
+  user-select: none;
+}
+
+.typing-surface:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.typing-surface code {
+  font-family: inherit;
+  font-size: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+.ref-char {
+  white-space: pre;
+}
+
+.ref-char--pending {
+  color: var(--ref-pending);
+}
+
+.ref-char--ok {
+  color: var(--ref-ok);
+}
+
+.ref-char--bad {
+  color: var(--ref-bad);
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.15em;
+  margin-right: -1px;
+  vertical-align: -0.15em;
+  background: var(--accent);
+  animation: typing-cursor-blink 1s step-end infinite;
+}
+
+.typing-cursor--end {
+  margin-left: 1px;
+  margin-right: 0;
+}
+
+@keyframes typing-cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.results {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.results h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+}
+
+.result-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.result-stats li {
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.stat-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 1.1rem;
+  color: var(--success);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+@media (prefers-color-scheme: light) {
+  .btn {
+    background: #ffffff;
+  }
+
+  .btn:hover {
+    background: #f1f4f9;
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #3b7dff, #2563eb);
+    color: #fff;
+    border-color: #1d4ed8;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #4d8aff, #2f6feb);
+  }
+
+  .stat-value {
+    color: var(--success);
+  }
+}
