@@ -20,3 +20,4 @@ Then open the URL Vite prints (usually `http://localhost:5173`).
 npm run build
 npm run preview
 ```
+# TypeAlgo
